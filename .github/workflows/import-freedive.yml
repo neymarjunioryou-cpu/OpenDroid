@@ -53,7 +53,7 @@ jobs:
           text = gradle.read_text()
           text = text.replace('applicationId = "dev.freedive"', 'applicationId = "dev.opendroid"')
           text = text.replace('create("typed") { dimension = "interaction" }', 'create("typed") { dimension = "interaction"; applicationIdSuffix = ".typed" }')
-          text = text.replace('            applicationIdSuffix = ".control"\n', '')
+          text = text.replace('            applicationIdSuffix = ".control"\\n', '')
           gradle.write_text(text)
 
           for path in Path("src").rglob("strings.xml"):
@@ -88,8 +88,6 @@ jobs:
           git commit -m "Import Freedive Android foundation into OpenDroid"
           git push origin "HEAD:${PR_BRANCH}"
 
-# Source import request: run this one-time importer for the OpenDroid foundation PR.
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -107,7 +105,11 @@ jobs:
             SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
           fi
           test -x "$SDKMANAGER"
+          set +o pipefail
           yes | "$SDKMANAGER" --licenses >/dev/null
+          license_status=${PIPESTATUS[1]}
+          set -o pipefail
+          test "$license_status" -eq 0
           "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Build OpenDroid Control variant
