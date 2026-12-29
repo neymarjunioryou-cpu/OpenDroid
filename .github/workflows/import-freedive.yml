@@ -129,13 +129,36 @@ jobs:
             if grep -q "^lib/$abi/" /tmp/opendroid-apk-files.txt; then
               echo "$abi: present"
             else
-              echo "$abi: not packaged"
+              echo "$abi: missing"
+              exit 1
             fi
           done
 
-      - name: Upload debug APK
+      - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: opendroid-control-debug
           path: "**/build/outputs/apk/control/debug/*.apk"
           if-no-files-found: error
+
+      - name: Publish OpenDroid prerelease
+        if: github.event.pull_request.head.ref == 'integration/freedive-source-import' && github.repository == 'neymarjunioryou-cpu/OpenDroid'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          apk="$(find . -path '*/build/outputs/apk/control/debug/*.apk' -type f | head -n 1)"
+          test -n "$apk"
+          version="$(sed -n 's/^freediveVersionName=//p' gradle.properties | head -n 1)-dev"
+          tag="v${version}"
+          title="OpenDroid ${version} — Control debug"
+          notes="OpenDroid development release built from commit ${GITHUB_SHA}.
+
+          This is a debug build of the OpenDroid Control variant, not a production-signed stable release. Both armeabi-v7a and arm64-v8a native libraries were verified in the APK."
+
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" "$apk" --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$tag" "$apk" --repo "$GITHUB_REPOSITORY" --target "$PR_BRANCH" --title "$title" --prerelease --notes "$notes"
+          fi
