@@ -23,7 +23,6 @@ android {
         create("control") {
             dimension = "interaction"
             minSdk = 31
-            applicationIdSuffix = ".control"
         }
     }
 
