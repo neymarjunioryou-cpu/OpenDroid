@@ -1,75 +1,82 @@
 # OpenDroid
 
-OpenDroid is an Android assistant project focused on voice and text control, on-screen understanding, and user-approved actions across apps.
+OpenDroid is an Android assistant project intended to combine voice and text interaction, screen understanding, user-approved Android actions, and configurable AI providers in one app.
 
-The aim is to bring the useful parts of mobile computer-use projects into one Android app, without making the phone depend on a desktop companion or a paid assistant subscription. OpenDroid is being designed for ordinary Android devices as well as newer hardware.
+**Status: foundation imported; original OpenDroid product work is still in progress.** The current Android code in this branch is derived from [Freedive](https://github.com/LarryWg/Freedive), pinned at upstream commit `231a5fb9155ac2b49ae3afd0502310d77be811e8`. It has been imported as a buildable starting point, with the upstream MIT licence retained. It is not an independently implemented OpenDroid app, and a build of this foundation must not be described as an OpenDroid product release.
 
-This repository is under active development. It is not a finished app yet, and there is no release APK at this stage.
+## Product direction
 
-## What we're building
+OpenDroid is intended to become a distinct Android assistant, not just a renamed copy of another project. The implementation will be tracked feature by feature, with upstream-derived code identified and OpenDroid-authored work kept distinguishable.
 
-- A chat interface for voice and text requests.
+The product direction includes:
+
+- A native chat workspace for voice and text requests.
 - A floating assistant that can be opened over other apps.
-- Screen understanding through Android's user-granted capture APIs.
-- App interaction through an explicitly enabled Accessibility service.
-- A task runner that shows planned actions, progress, results, and errors.
-- Pause and stop controls that remain easy to reach.
-- Multiple AI providers, including OpenAI-compatible API endpoints.
-- Model and endpoint selection, with API credentials stored using Android's secure storage facilities.
-- Conversation history and reusable user-created workflows.
-- A lightweight mode for basic commands that do not need an AI request.
+- Screen understanding through Android's user-granted screen-capture APIs.
+- Android app interaction through a separately enabled Accessibility service.
+- A task planner that shows intended actions, progress, evidence, results, and errors.
+- Persistent pause and stop controls during automation.
+- Multiple AI providers, including OpenAI-compatible endpoints and configurable base URLs.
+- Secure credential storage, provider/model testing, and conversation history.
+- Reusable user-created workflows and local commands that do not need an AI request.
 
-The intention is to make these parts work together as one coherent application, rather than ship a collection of unrelated tools.
+These are product goals, not a claim that every item is implemented in the current foundation.
+
+## Current implementation status
+
+| Area | Status |
+| --- | --- |
+| Android source foundation | Freedive-derived source imported |
+| Initial Control debug build | Builds in GitHub Actions |
+| ARM32 packaging | Verified in the foundation APK |
+| ARM64 packaging | Verified in the foundation APK |
+| OpenDroid-authored app identity and UI | Not implemented yet |
+| OpenDroid provider configuration and secure key management | Not implemented as an OpenDroid feature yet |
+| OpenDroid-owned task orchestration and verification | Not implemented as an OpenDroid feature yet |
+| Physical-device runtime testing | Not completed |
+| Public OpenDroid release | Not available |
+
+GitHub Actions may retain foundation builds as short-lived test artifacts. They are not published as GitHub Releases. Public releases will wait until OpenDroid-specific functionality is implemented, tested, and clearly distinguished from upstream components.
 
 ## Device support
 
-The initial compatibility targets are:
+The required Android ABIs are:
 
 | Android ABI | Target |
 | --- | --- |
 | `armeabi-v7a` | Required |
 | `arm64-v8a` | Required |
 
-Both targets need to be built and tested independently. A successful build does not by itself prove that screen capture, speech, overlays, or accessibility actions work correctly on a physical device.
-
-The project should remain usable on devices with limited memory. Heavy models and optional components must not be required for the basic app to start.
+Both architectures must be built and tested. Packaging native libraries is not proof that the app runs correctly on a physical device. The project should remain usable on devices with limited memory; large on-device models and optional components must not be required for basic startup.
 
 ## Permissions and control
 
-OpenDroid will ask for Android permissions when a feature needs them. Screen capture, microphone access, overlays, and Accessibility are separate capabilities and should be explained before they are enabled.
+OpenDroid will request Android permissions only when a feature needs them. Screen capture, microphone access, overlays, and Accessibility are separate capabilities and must be explained before activation.
 
-Actions that affect accounts, messages, payments, security settings, or other sensitive areas should require a clear confirmation. The user must be able to see when an automation session is active and stop it. OpenDroid will not attempt to bypass Android permission prompts or protected system boundaries.
+Actions affecting accounts, messages, payments, security settings, or other sensitive areas should require clear confirmation. The user must be able to see when automation is active and stop it. OpenDroid will not bypass Android permission prompts or protected system boundaries.
 
-## Project status
+## Development sequence
 
-The repository is at the planning and foundation stage. The README and integration notes describe the intended direction; they are not claims that the listed features are already implemented.
+1. Keep the imported foundation clearly attributed and reproducibly buildable.
+2. Establish an OpenDroid-owned package, app identity, navigation, and main workspace.
+3. Implement OpenDroid's provider registry, custom endpoint configuration, connection tests, and secure key storage.
+4. Implement an OpenDroid-owned task/session layer with action previews, progress, cancellation, and result verification.
+5. Integrate screen understanding and Android actions behind explicit permission and confirmation flows.
+6. Add persistent history, reusable workflows, and optional voice features.
+7. Run unit, integration, ABI, and physical-device tests before a public release.
 
-Current priorities:
-
-1. Review existing mobile and desktop agent projects and their licences.
-2. Select an Android codebase that can be maintained as the core application.
-3. Establish reproducible debug builds for both Android ABIs.
-4. Add provider configuration and secure credential handling.
-5. Build the floating assistant and permission flows.
-6. Implement visible, cancellable tasks and verify results.
-7. Test on real devices, including lower-memory ARM32 hardware.
-
-Progress will be recorded against working builds and tests, not just planned features.
+Progress will be recorded against working code and tests, not plans or renamed upstream screens.
 
 ## Project research
 
-The initial research list includes Android agents, iOS projects, desktop computer-use tools, and cross-platform experiments. They are not all Android applications and cannot all be copied into one APK. The integration review tracks which projects provide reusable Android code, which offer ideas worth implementing, and which are not suitable for direct inclusion.
+The integration review tracks projects that provide reusable Android code, projects useful as technical references, and projects unsuitable for direct inclusion. Their licences and platform limitations must be respected.
 
 See [the integration review](docs/INTEGRATION_REVIEW.md).
 
 ## Building
 
-Build instructions will be added once the Android project structure and Gradle toolchain have been selected and checked in. The repository does not currently contain a verified application build.
-
-## Contributing
-
-Issues and focused pull requests are welcome. Please include the device model, Android version, ABI, steps to reproduce, and relevant logs when reporting a build or runtime problem.
+The current GitHub Actions foundation build produces a debug APK for internal testing. It is not a public OpenDroid release. Build instructions and release criteria will be updated as OpenDroid-owned modules are implemented.
 
 ## Licensing
 
-OpenDroid's own licence and each incorporated component's licence will be documented separately. Third-party copyright notices and required licence texts will be kept with the code they cover.
+Freedive-derived code is covered by the MIT licence retained in `LICENSE-FREEDIVE`. See `THIRD_PARTY_NOTICES.md` for attribution. OpenDroid-authored code and any additional incorporated components will have their licences documented separately. Licences for other projects must be reviewed before their code is copied or adapted.
