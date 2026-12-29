@@ -14,7 +14,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import dev.freedive.ControlActivity
-import dev.freedive.ModelSettings
+import dev.opendroid.providers.OpenDroidProvidersActivity
 
 /**
  * OpenDroid-owned entry screen.
@@ -84,7 +84,7 @@ class OpenDroidHomeActivity : Activity() {
         }, margin(bottom = 10))
 
         content.addView(actionButton("Configure AI model", panel, primary) {
-            startActivity(Intent(this, ModelSettings::class.java))
+            startActivity(Intent(this, OpenDroidProvidersActivity::class.java))
         }, margin(bottom = 22))
 
         content.addView(label("OpenDroid is being built in stages", 19, primary, true))
