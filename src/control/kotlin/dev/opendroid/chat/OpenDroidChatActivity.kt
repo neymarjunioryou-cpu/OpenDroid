@@ -223,6 +223,7 @@ class OpenDroidChatActivity : Activity() {
                 }
                 val call = client.newCall(builder.build())
                 activeCall = call
+                if (requestCancelled) call.cancel()
                 call.execute().use { response ->
                     val text = response.body?.string().orEmpty()
                     if (!response.isSuccessful) {
