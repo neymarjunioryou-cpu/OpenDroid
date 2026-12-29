@@ -1,0 +1,6 @@
+<resources>
+    <item type="id" name="pip_voice_interrupt" />
+    <string name="pip_voice_interrupt">Talk while Pip works</string>
+    <string name="pip_voice_working">%1$s · %2$s</string>
+    <string name="pip_follow_up_starting">Hands-free · Starting…</string>
+</resources>
