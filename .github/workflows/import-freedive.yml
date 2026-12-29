@@ -2,7 +2,7 @@ name: Import Freedive Android foundation
 
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
     paths:
       - ".github/workflows/import-freedive.yml"
 
