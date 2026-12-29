@@ -22,7 +22,7 @@ These projects are present in a public index of open-source Skydive agents. The 
 
 - [ZeroDrag](https://github.com/GeekLuffy/ZeroDrag) — Rust desktop agent.
 - [Mikuda](https://github.com/ferdousmikdad/Mikuda) — Rust agent.
-- [OpenDive (Rust)](https://github.com/sourabinha396/opendive) — Rust agent.
+- [OpenDive (Rust)](https://github.com/sourabhsinha396/opendive) — Rust agent.
 - [OpenSkydive (Python)](https://github.com/wr-web/openskydive) — Python agent.
 - [Paraglide](https://github.com/priyanshusaini105/paraglide) — Rust agent.
 
