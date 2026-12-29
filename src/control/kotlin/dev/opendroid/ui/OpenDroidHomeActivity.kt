@@ -13,7 +13,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import dev.freedive.ControlActivity
+import dev.opendroid.chat.OpenDroidChatActivity
 import dev.opendroid.providers.OpenDroidProvidersActivity
 
 /**
@@ -57,7 +57,7 @@ class OpenDroidHomeActivity : Activity() {
         }
         statusCard.addView(label("DEVELOPMENT BUILD", 11, accent, true))
         statusCard.addView(label(
-            "The OpenDroid home screen is now its own implementation. The assistant engine is currently an attributed foundation while OpenDroid's provider and task layers are being built.",
+            "OpenDroid now has its own provider registry, encrypted API-key vault, and provider-backed chat. Screen-aware automation and the independent task engine are still under development.",
             14, primary
         ).apply { setPadding(0, dp(8), 0, 0) })
         content.addView(statusCard, margin(top = 22, bottom = 20))
@@ -78,8 +78,8 @@ class OpenDroidHomeActivity : Activity() {
 
         content.addView(actionButton("Open assistant", accent, Color.rgb(12, 25, 28)) {
             val text = prompt.text?.toString()?.trim().orEmpty()
-            startActivity(Intent(this, ControlActivity::class.java).apply {
-                putExtra(EXTRA_PROMPT, text)
+            startActivity(Intent(this, OpenDroidChatActivity::class.java).apply {
+                putExtra(OpenDroidChatActivity.EXTRA_INITIAL_PROMPT, text)
             })
         }, margin(bottom = 10))
 
@@ -89,9 +89,9 @@ class OpenDroidHomeActivity : Activity() {
 
         content.addView(label("OpenDroid is being built in stages", 19, primary, true))
         val milestones = listOf(
-            "Provider layer" to "Custom API endpoints, model discovery, connection tests, and protected API-key storage.",
-            "Task engine" to "Action previews, visible progress, cancellation, and result verification.",
-            "Android integration" to "Screen understanding and Accessibility actions behind explicit permission and confirmation."
+            "Provider and chat layer" to "Implemented: saved OpenAI-compatible providers, encrypted API-key storage, GET /models tests, and direct chat completions.",
+            "Task engine" to "Next: OpenDroid-owned action planning, previews, progress, cancellation, and result verification.",
+            "Android integration" to "Screen understanding and Accessibility actions behind explicit permission and confirmation; still in development."
         )
         milestones.forEach { (title, description) ->
             val block = card().apply {
@@ -169,6 +169,5 @@ class OpenDroidHomeActivity : Activity() {
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
     companion object {
-        const val EXTRA_PROMPT = "dev.opendroid.extra.PROMPT"
     }
 }
