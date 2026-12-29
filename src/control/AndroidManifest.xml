@@ -51,6 +51,8 @@
             android:foregroundServiceType="mediaProjection|microphone" android:stopWithTask="true" />
         <activity android:name=".ModelSettings" android:exported="false"
             android:theme="@style/PipTheme" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="dev.opendroid.providers.OpenDroidProvidersActivity"
+            android:exported="false" android:theme="@style/PipTheme" android:windowSoftInputMode="adjustResize" />
         <service android:name=".SignInService" android:exported="false"
             android:foregroundServiceType="shortService" android:stopWithTask="true" />
         <service android:name=".ControlService" android:exported="true"
