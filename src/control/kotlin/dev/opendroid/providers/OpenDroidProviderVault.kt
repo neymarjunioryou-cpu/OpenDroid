@@ -58,6 +58,12 @@ object OpenDroidProviderVault {
         readDocument(context).optString("activeId").takeIf { it.isNotBlank() }
 
     @Synchronized
+    fun activeProfile(context: Context): OpenDroidProvider? {
+        val selected = activeId(context) ?: return null
+        return profiles(context).firstOrNull { it.id == selected }
+    }
+
+    @Synchronized
     fun save(context: Context, profile: OpenDroidProvider) {
         require(profile.id.isNotBlank())
         require(profile.name.isNotBlank())
