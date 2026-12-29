@@ -86,3 +86,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Import Freedive Android foundation into OpenDroid"
           git push origin "HEAD:${PR_BRANCH}"
+
+# Source import request: run this one-time importer for the OpenDroid foundation PR.
