@@ -24,9 +24,7 @@
             <intent-filter tools:node="removeAll" />
             <meta-data android:name="android.app.shortcuts" tools:node="remove" />
         </activity>
-        <activity android:name=".ControlActivity" android:exported="false"
-            android:theme="@style/PipTheme" android:windowSoftInputMode="adjustResize|stateHidden" />
-        <activity android:name="dev.opendroid.ui.OpenDroidHomeActivity" android:exported="true"
+        <activity android:name=".ControlActivity" android:exported="true"
             android:theme="@style/PipTheme" android:windowSoftInputMode="adjustResize|stateHidden">
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/control_shortcuts" />
             <intent-filter>

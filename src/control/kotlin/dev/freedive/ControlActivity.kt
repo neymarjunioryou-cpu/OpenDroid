@@ -118,12 +118,6 @@ class ControlActivity : Activity() {
             }
             val composer = composer()
             setContentView(home.layout(setup, toggle, summary, composer, status, review))
-            intent.getStringExtra("dev.opendroid.extra.PROMPT")
-                ?.takeIf { it.isNotBlank() }
-                ?.let { initialPrompt ->
-                    goal.setText(initialPrompt)
-                    goal.setSelection(goal.text.length)
-                }
         }
     }
 
