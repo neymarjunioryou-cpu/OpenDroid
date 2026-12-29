@@ -126,7 +126,7 @@ class OpenDroidProvidersActivity : Activity() {
             setHintTextColor(mutedColor)
             setTextColor(textColor)
             textSize = 15f
-            singleLine = true
+            setSingleLine(true)
             inputType = type
             setPadding(dp(13), dp(11), dp(13), dp(11))
             background = rounded(panelColor, 13, borderColor)
