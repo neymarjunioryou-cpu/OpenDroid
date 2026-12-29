@@ -73,9 +73,8 @@ jobs:
 
           Copyright (c) 2026 Larry Wang. Licensed under the MIT License.
           The complete upstream license text is retained in `LICENSE-FREEDIVE`.
-          OpenDroid-specific changes include application identity, product-flavor
-          identifiers, and visible app naming. The `dev.freedive` Kotlin namespace
-          is retained for this initial import to avoid an unsafe package-wide rename.
+          This initial import retains the upstream `dev.freedive` Kotlin namespace.
+          OpenDroid product-specific architecture and features have not yet been implemented.
           EOF
 
           git add src gradle gradlew build.gradle.kts settings.gradle.kts gradle.properties .gitignore LICENSE-FREEDIVE THIRD_PARTY_NOTICES.md
@@ -112,7 +111,7 @@ jobs:
           test "$license_status" -eq 0
           "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Build OpenDroid Control variant
+      - name: Build foundation debug variant
         run: |
           set -euo pipefail
           chmod +x ./gradlew
@@ -134,31 +133,9 @@ jobs:
             fi
           done
 
-      - name: Upload debug APK artifact
+      - name: Upload foundation build for internal testing
         uses: actions/upload-artifact@v4
         with:
-          name: opendroid-control-debug
+          name: opendroid-foundation-control-debug
           path: "**/build/outputs/apk/control/debug/*.apk"
           if-no-files-found: error
-
-      - name: Publish OpenDroid prerelease
-        if: github.event.pull_request.head.ref == 'integration/freedive-source-import' && github.repository == 'neymarjunioryou-cpu/OpenDroid'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
-        run: |
-          set -euo pipefail
-          apk="$(find . -path '*/build/outputs/apk/control/debug/*.apk' -type f | head -n 1)"
-          test -n "$apk"
-          version="$(sed -n 's/^freediveVersionName=//p' gradle.properties | head -n 1)-dev"
-          tag="v${version}"
-          title="OpenDroid ${version} — Control debug"
-          notes="OpenDroid development release built from commit ${GITHUB_SHA}.
-
-          This is a debug build of the OpenDroid Control variant, not a production-signed stable release. Both armeabi-v7a and arm64-v8a native libraries were verified in the APK."
-
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$tag" "$apk" --clobber --repo "$GITHUB_REPOSITORY"
-          else
-            gh release create "$tag" "$apk" --repo "$GITHUB_REPOSITORY" --target "$PR_BRANCH" --title "$title" --prerelease --notes "$notes"
-          fi
