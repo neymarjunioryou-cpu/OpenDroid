@@ -1,42 +1,47 @@
 # OpenDroid
 
-OpenDroid is an Android assistant project intended to combine voice and text interaction, screen understanding, user-approved Android actions, and configurable AI providers in one app.
+OpenDroid is an Android assistant project focused on voice and text interaction, configurable AI providers, screen understanding, and user-approved Android actions.
 
-**Status: foundation imported; original OpenDroid product work is still in progress.** The current Android code in this branch is derived from [Freedive](https://github.com/LarryWg/Freedive), pinned at upstream commit `231a5fb9155ac2b49ae3afd0502310d77be811e8`. It has been imported as a buildable starting point, with the upstream MIT licence retained. It is not an independently implemented OpenDroid app, and a build of this foundation must not be described as an OpenDroid product release.
+**Status: first OpenDroid-authored product features are implemented; the native automation engine is still in development.** The repository retains a separately attributed Android foundation derived from [Freedive](https://github.com/LarryWg/Freedive), pinned at upstream commit `231a5fb9155ac2b49ae3afd0502310d77be811e8`. The upstream MIT licence is preserved. Inherited automation code is not presented as original OpenDroid implementation.
+
+## What OpenDroid owns today
+
+- A native OpenDroid launcher/home screen and original adaptive launcher icon.
+- A provider registry for multiple OpenAI-compatible API endpoints.
+- Local provider profiles with API keys encrypted using Android Keystore AES-GCM.
+- A provider connection test using `GET /models`; this does not send a chat completion.
+- A native chat screen that uses the selected provider and sends `POST /chat/completions`.
+- A stop control that cancels an active network request.
+- Android CI that builds the Control variant and requires both ARM32 and ARM64 native libraries.
+
+The provider and chat implementation is OpenDroid-authored. It is distinct from the inherited Freedive provider settings and assistant UI.
 
 ## Product direction
 
-OpenDroid is intended to become a distinct Android assistant, not just a renamed copy of another project. The implementation will be tracked feature by feature, with upstream-derived code identified and OpenDroid-authored work kept distinguishable.
+OpenDroid is intended to become a coherent Android assistant, not just a renamed upstream project. Planned capabilities include screen understanding through Android's user-granted capture APIs, Android app interaction through a separately enabled Accessibility service, a task planner that previews intended actions, visible progress and evidence, cancellation, result verification, conversation history, reusable workflows, and local commands that do not require an AI request.
 
-The product direction includes:
-
-- A native chat workspace for voice and text requests.
-- A floating assistant that can be opened over other apps.
-- Screen understanding through Android's user-granted screen-capture APIs.
-- Android app interaction through a separately enabled Accessibility service.
-- A task planner that shows intended actions, progress, evidence, results, and errors.
-- Persistent pause and stop controls during automation.
-- Multiple AI providers, including OpenAI-compatible endpoints and configurable base URLs.
-- Secure credential storage, provider/model testing, and conversation history.
-- Reusable user-created workflows and local commands that do not need an AI request.
-
-These are product goals, not a claim that every item is implemented in the current foundation.
+These remain development goals unless identified as implemented above.
 
 ## Current implementation status
 
 | Area | Status |
 | --- | --- |
-| Android source foundation | Freedive-derived source imported |
-| Initial Control debug build | Builds in GitHub Actions |
-| ARM32 packaging | Verified in the foundation APK |
-| ARM64 packaging | Verified in the foundation APK |
-| OpenDroid-authored app identity and UI | Not implemented yet |
-| OpenDroid provider configuration and secure key management | Not implemented as an OpenDroid feature yet |
-| OpenDroid-owned task orchestration and verification | Not implemented as an OpenDroid feature yet |
+| Android source foundation | Freedive-derived, pinned and attributed |
+| OpenDroid launcher/home screen | Implemented |
+| OpenDroid adaptive launcher icon | Implemented |
+| OpenDroid provider registry | Implemented |
+| Encrypted API-key vault | Android Keystore AES-GCM implemented |
+| Provider catalogue test | OpenAI-compatible `GET /models` implemented |
+| OpenDroid chat | OpenAI-compatible `POST /chat/completions` implemented |
+| Stop/cancel chat request | Implemented |
+| Native OpenDroid task planner and action engine | Not implemented yet |
+| OpenDroid-owned screen understanding / Accessibility automation | Not implemented yet; current related engine is upstream-derived |
+| ARM32 packaging | Verified by GitHub Actions |
+| ARM64 packaging | Verified by GitHub Actions |
 | Physical-device runtime testing | Not completed |
 | Public OpenDroid release | Not available |
 
-GitHub Actions may retain foundation builds as short-lived test artifacts. They are not published as GitHub Releases. Public releases will wait until OpenDroid-specific functionality is implemented, tested, and clearly distinguished from upstream components.
+A successful CI build establishes compilation and ABI packaging only. It does not prove that the app has been installed or exercised on a physical phone. CI APKs are internal development artifacts, not official public releases.
 
 ## Device support
 
@@ -47,7 +52,7 @@ The required Android ABIs are:
 | `armeabi-v7a` | Required |
 | `arm64-v8a` | Required |
 
-Both architectures must be built and tested. Packaging native libraries is not proof that the app runs correctly on a physical device. The project should remain usable on devices with limited memory; large on-device models and optional components must not be required for basic startup.
+Both architectures must be built and tested. The project should remain usable on devices with limited memory; large on-device models and optional components must not be required for basic startup.
 
 ## Permissions and control
 
@@ -58,12 +63,11 @@ Actions affecting accounts, messages, payments, security settings, or other sens
 ## Development sequence
 
 1. Keep the imported foundation clearly attributed and reproducibly buildable.
-2. Establish an OpenDroid-owned package, app identity, navigation, and main workspace.
-3. Implement OpenDroid's provider registry, custom endpoint configuration, connection tests, and secure key storage.
-4. Implement an OpenDroid-owned task/session layer with action previews, progress, cancellation, and result verification.
-5. Integrate screen understanding and Android actions behind explicit permission and confirmation flows.
-6. Add persistent history, reusable workflows, and optional voice features.
-7. Run unit, integration, ABI, and physical-device tests before a public release.
+2. Complete provider registry and chat integration; current OpenDroid-owned implementation is in place and undergoing CI validation.
+3. Build OpenDroid's own task/session engine with action previews, progress, cancellation, and result verification.
+4. Connect screen understanding and Android actions behind explicit permission and confirmation flows.
+5. Add persistent conversation history, reusable workflows, and optional voice features.
+6. Run unit, integration, ABI, security, and physical-device tests before a public release.
 
 Progress will be recorded against working code and tests, not plans or renamed upstream screens.
 
@@ -75,7 +79,7 @@ See [the integration review](docs/INTEGRATION_REVIEW.md).
 
 ## Building
 
-The current GitHub Actions foundation build produces a debug APK for internal testing. It is not a public OpenDroid release. Build instructions and release criteria will be updated as OpenDroid-owned modules are implemented.
+GitHub Actions builds the Control debug variant, checks the APK for both `armeabi-v7a` and `arm64-v8a`, and stores the result as an internal workflow artifact. It does not publish foundation builds as GitHub Releases. Public releases will wait until OpenDroid-specific functionality is tested and the product is ready.
 
 ## Licensing
 
