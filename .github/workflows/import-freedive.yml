@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth 1 --filter=blob:none --sparse https://github.com/LarryWg/Freedive.git /tmp/freedive
-          git -C /tmp/freedive sparse-checkout set src gradle gradlew build.gradle.kts settings.gradle.kts gradle.properties .gitignore LICENSE
+          git -C /tmp/freedive sparse-checkout set src gradle
           git -C /tmp/freedive fetch --depth 1 origin "$UPSTREAM_SHA"
           git -C /tmp/freedive checkout --detach FETCH_HEAD
           test "$(git -C /tmp/freedive rev-parse HEAD)" = "$UPSTREAM_SHA"
