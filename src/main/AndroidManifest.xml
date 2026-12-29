@@ -11,7 +11,7 @@
         android:fullBackupContent="false"
         android:localeConfig="@xml/locales_config"
         tools:targetApi="33"
-        android:icon="@mipmap/ic_freedive"
+        android:icon="@mipmap/ic_opendroid"
         android:theme="@style/Freedive">
         <activity android:name=".MainActivity" android:exported="true">
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/quick_shortcuts" />
