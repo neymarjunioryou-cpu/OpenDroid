@@ -6,9 +6,9 @@ This is a working review of the projects named during OpenDroid planning. It is 
 
 | Project | What it appears to offer | Initial decision |
 | --- | --- | --- |
-| [Freedive](https://github.com/LarryWg/Freedive) | Native Android assistant with voice/text tasks, an overlay, Accessibility-based interaction, and screen understanding. Kotlin project; MIT licence. | Strong Android foundation candidate. Audit Gradle, native libraries, ABI filters, and permissions before importing. Keep its MIT notice. |
-| [Joyride](https://github.com/fundotinc/joyride) | Android Skydive port with voice sessions and a floating pointer. | High-priority Android reference. Release notes describe both `armeabi-v7a` and `arm64-v8a` in one APK on Android 13+, but say a live session had not yet been tested on a 32-bit device. Verify current source and licence before reuse. |
-| [OpenUltron](https://github.com/codeWithNitish01/OpenUltron) | Android voice assistant and Pilot mode, alongside a desktop application. | High-priority feature and UX reference. Current Android release material points to an ARM64 APK; do not assume ARM32 support. Review its Apache-2.0 terms and bundled third-party notices before reuse. |
+| [Joyride](https://github.com/fundotinc/joyride) | Android Skydive port with voice sessions and a floating pointer. MIT licence. | First source to audit for a dual-ABI Android base. Release notes describe both `armeabi-v7a` and `arm64-v8a` in one APK on Android 13+, but say a live session had not yet been tested on a 32-bit device. Build and test it before treating ARM32 as working. |
+| [Freedive](https://github.com/LarryWg/Freedive) | Native Android assistant with voice/text tasks, an overlay, Accessibility-based interaction, and screen understanding. Kotlin project; MIT licence. It documents Control and Assist for Android 12+, and Typed for Android 8+. | Strong second foundation candidate and feature reference. Compare its Android modules with Joyride before choosing one core; audit Gradle, native libraries, ABI filters, and permissions. Keep its MIT notice. |
+| [OpenUltron](https://github.com/codeWithNitish01/OpenUltron) | Android voice assistant and Pilot mode, alongside a desktop application. Apache-2.0 licence. | High-priority feature and UX reference. Current Android release material points to an ARM64 APK; do not assume ARM32 support. Review its NOTICE file and bundled third-party notices before reuse. |
 | [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) | Full-duplex computer-use research project with Android, desktop, and agent components. Apache-2.0 licence. | Research candidate for real-time interaction and architecture. Audit the Android module separately; repository presence alone does not prove a production-ready Android build. |
 | [Omalauncher](https://github.com/SimonSchubert/omalauncher) | Agent-oriented Android launcher with widgets and Linux integration. | Reference for launcher integration and agent workflows, not a drop-in automation module. Its current release notes specify an ARM64 phone. |
 | [Mobilerun Portal](https://github.com/droidrun/mobilerun-portal) | Android Accessibility service, overlay, local control APIs, screen streaming, and cloud connection. | Useful technical reference for the Android control layer. AGPL-3.0 obligations and its cloud-oriented design need review; do not copy it into a differently licensed app without resolving those obligations. |
@@ -53,7 +53,7 @@ Before importing any code:
 4. Add a third-party notices index that identifies the files or modules derived from each upstream project.
 5. Check whether the licence is compatible with OpenDroid's distribution model. In particular, AGPL components need a deliberate compliance decision; they are not interchangeable with MIT or Apache-2.0 code.
 
-Freedive is MIT-licensed. OpenUltron and MiniSkydive identify Apache-2.0 licensing. Mobilerun Portal identifies AGPL-3.0. These are different obligations and must remain clearly separated.
+Freedive and Joyride are MIT-licensed. OpenUltron and MiniSkydive identify Apache-2.0 licensing. Mobilerun Portal identifies AGPL-3.0. These are different obligations and must remain clearly separated.
 
 ## Names still needing an exact source
 
@@ -65,16 +65,17 @@ Some names may be aliases, forks, renamed projects, or projects with no public s
 
 ## Next engineering steps
 
-1. Inspect the current Freedive and Joyride Android source trees and compare their service, overlay, networking, and build architecture.
-2. Inspect OpenUltron's Android module for features that can be independently implemented or safely adapted.
-3. Build a minimal Android shell and establish CI for both required ABIs before bringing in large native components.
-4. Choose one primary Android control implementation. Avoid maintaining several competing Accessibility services in the same app.
-5. Add features incrementally, with permission-flow tests and a physical-device test checklist.
+1. Audit Joyride's Android source and native dependencies for both ABIs.
+2. Audit Freedive's Control, Assist, and Typed modules and compare their service, overlay, networking, and build architecture with Joyride.
+3. Inspect OpenUltron's Android module for features that can be independently implemented or safely adapted.
+4. Build a minimal Android shell and establish CI for both required ABIs before bringing in large native components.
+5. Choose one primary Android control implementation. Avoid maintaining several competing Accessibility services in the same app.
+6. Add features incrementally, with permission-flow tests and a physical-device test checklist.
 
 ## Sources checked
 
-- [Freedive repository and licence](https://github.com/LarryWg/Freedive)
-- [Joyride releases](https://github.com/fundotinc/joyride/releases)
+- [Joyride releases](https://github.com/fundotinc/joyride/releases) and [MIT licence](https://github.com/fundotinc/joyride/blob/main/LICENSE)
+- [Freedive repository and licence](https://github.com/LarryWg/Freedive) and [Android build guide](https://github.com/LarryWg/Freedive/blob/main/docs/ANDROID.md)
 - [OpenUltron repository](https://github.com/codeWithNitish01/OpenUltron) and [Android guide](https://github.com/codeWithNitish01/OpenUltron/tree/main/android)
 - [MiniSkydive repository](https://github.com/MiG-NJU/MiniSkydive) and [Apache-2.0 licence](https://github.com/MiG-NJU/MiniSkydive/blob/main/LICENSE)
 - [Omalauncher repository](https://github.com/SimonSchubert/omalauncher)
