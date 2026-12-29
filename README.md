@@ -1,34 +1,44 @@
 # OpenDroid
 
-OpenDroid is an Android-first, user-controlled AI assistant for interacting with apps and on-screen content through voice and text.
+OpenDroid is an Android assistant project focused on helping people get things done across the apps they already use. The aim is to bring voice and text interaction, on-screen understanding and user-approved actions into one app that is practical on everyday phones.
 
-## Project goals
+The project is being developed for Android first. ARM64 and 32-bit ARM (`armeabi-v7a`) are both target architectures. Other platforms will need their own interfaces and system integrations; an Android APK is not a cross-platform desktop or iOS build.
 
-- Support Android devices with a first-class `armeabi-v7a` (32-bit ARM) build target, alongside ARM64 where dependencies permit.
-- Provide voice and text conversations with configurable AI providers, including OpenAI-compatible endpoints.
-- Offer an optional floating assistant interface and user-controlled accessibility actions.
-- Make every device action visible, reviewable, pausable, and cancellable.
-- Keep permissions explicit and explain why each permission is needed.
-- Store provider credentials using Android's secure storage facilities; never commit API keys.
-- Design for constrained devices, including 4 GB RAM configurations.
+## What it is intended to do
 
-## Safety and user control
+- Accept requests by text or voice.
+- Understand on-screen content when the user starts a screen-sharing session.
+- Use Android Accessibility for actions the user has enabled.
+- Show a plan before acting, report progress, and let the user pause or stop a task.
+- Connect to different AI providers, including OpenAI-compatible endpoints and custom model servers.
+- Keep conversations, settings and reusable workflows on the device where practical.
+- Offer a floating assistant interface without hiding when screen access or automation is active.
 
-OpenDroid is not intended to operate invisibly. Screen access and accessibility capabilities must be enabled by the device owner. Sensitive actions should require confirmation, and active automation must expose a clear stop control. The assistant must not bypass Android security boundaries or permission prompts.
+Actions that could affect accounts, purchases, messages, files or other sensitive data should require an appropriate review or confirmation. OpenDroid will not bypass Android permission prompts or operate secretly.
 
 ## Development status
 
-This repository is the project home. Features are not considered complete until they have been built and tested on supported Android architectures. In particular, `armeabi-v7a` compatibility must be verified in CI and on real hardware before a release is advertised as supported.
+This repository is at the start of implementation. The README and integration notes describe the intended direction; they are not evidence that those features are already working. The first engineering task is to establish a maintainable Android codebase and a repeatable build for both ARM ABIs.
 
-## Planned milestones
+[The integration catalogue](docs/INTEGRATION_CATALOG.md) tracks the projects under review. [The Android architecture and build plan](docs/ANDROID_PLAN.md) records the compatibility requirements and implementation sequence.
 
-1. Audit and adapt the upstream Android assistant foundation; preserve all applicable licenses and notices.
-2. Establish reproducible Android builds for ARM32 and ARM64.
-3. Implement provider configuration, secure credential storage, and conversation history.
-4. Implement the floating assistant, permission onboarding, and transparent action controls.
-5. Add task planning, previews, execution feedback, and verification.
-6. Test on physical Android devices and publish signed release artifacts.
+## Build targets
+
+| Target | Status |
+| --- | --- |
+| Android ARM64 (`arm64-v8a`) | Planned; build and device verification required |
+| Android 32-bit ARM (`armeabi-v7a`) | Planned; native dependency audit required |
+| Android x86_64 emulator | CI/testing target |
+| Windows, Linux, macOS and iOS | Separate clients or adapters; not part of the Android APK |
+
+The minimum Android version and final APK variants will be set after the source and dependency audit. No device compatibility claim will be made until the APK has been built and tested.
 
 ## Contributing
 
-Changes should include build or test evidence where practical. Do not submit secrets, private tokens, or personal data.
+Changes should be small enough to review and test. Keep third-party notices with the code they cover, document any added permissions, and include build or test results with platform-specific changes. Do not add API keys, signing credentials or personal tokens to the repository.
+
+## Project links
+
+- [Integration catalogue](docs/INTEGRATION_CATALOG.md)
+- [Android plan](docs/ANDROID_PLAN.md)
+- [Source review: Freedive](https://github.com/LarryWg/freedive)
