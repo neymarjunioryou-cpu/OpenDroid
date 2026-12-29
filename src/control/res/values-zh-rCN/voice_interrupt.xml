@@ -1,0 +1,5 @@
+<resources>
+    <string name="pip_voice_interrupt">Pip 操作时也能说话</string>
+    <string name="pip_voice_working">%1$s · %2$s</string>
+    <string name="pip_follow_up_starting">免手动 · 正在启动…</string>
+</resources>

@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/opendroid_icon_accent"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M54,16 A38,38 0,1 1 53.9,16" />
+    <path
+        android:fillColor="@color/opendroid_icon_highlight"
+        android:pathData="M54,37 A17,17 0,1 0 54.1,37" />
+    <path
+        android:fillColor="@color/opendroid_icon_accent"
+        android:pathData="M17,49 A7,7 0,1 0 17.1,49 M91,49 A7,7 0,1 0 91.1,49" />
+    <path
+        android:fillColor="@color/opendroid_icon_accent"
+        android:pathData="M54,10 A5,5 0,1 0 54.1,10 M54,93 A5,5 0,1 0 54.1,93" />
+</vector>
