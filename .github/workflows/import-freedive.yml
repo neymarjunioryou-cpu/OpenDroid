@@ -1,0 +1,88 @@
+name: Import Freedive Android foundation
+
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - ".github/workflows/import-freedive.yml"
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  import-freedive:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out OpenDroid pull request branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: Check out the pinned Freedive source
+        env:
+          UPSTREAM_SHA: 231a5fb9155ac2b49ae3afd0502310d77be811e8
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/LarryWg/Freedive.git /tmp/freedive
+          git -C /tmp/freedive sparse-checkout set src gradle gradlew build.gradle.kts settings.gradle.kts gradle.properties .gitignore LICENSE
+          git -C /tmp/freedive fetch --depth 1 origin "$UPSTREAM_SHA"
+          git -C /tmp/freedive checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/freedive rev-parse HEAD)" = "$UPSTREAM_SHA"
+
+      - name: Import Android project files into OpenDroid
+        env:
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          cp -a /tmp/freedive/src ./src
+          cp -a /tmp/freedive/gradle ./gradle
+          cp /tmp/freedive/gradlew /tmp/freedive/build.gradle.kts /tmp/freedive/settings.gradle.kts /tmp/freedive/gradle.properties /tmp/freedive/.gitignore .
+          cp /tmp/freedive/LICENSE ./LICENSE-FREEDIVE
+
+          python3 - <<'PY'
+          from pathlib import Path
+
+          settings = Path("settings.gradle.kts")
+          settings.write_text(settings.read_text().replace('rootProject.name = "freedive"', 'rootProject.name = "OpenDroid"'))
+
+          gradle = Path("build.gradle.kts")
+          text = gradle.read_text()
+          text = text.replace('applicationId = "dev.freedive"', 'applicationId = "dev.opendroid"')
+          text = text.replace('create("typed") { dimension = "interaction" }', 'create("typed") { dimension = "interaction"; applicationIdSuffix = ".typed" }')
+          text = text.replace('            applicationIdSuffix = ".control"\n', '')
+          gradle.write_text(text)
+
+          for path in Path("src").rglob("strings.xml"):
+              value = path.read_text()
+              value = value.replace("Freedive", "OpenDroid")
+              path.write_text(value)
+          PY
+
+          cat > THIRD_PARTY_NOTICES.md <<'EOF'
+          # Third-party notices
+
+          ## Freedive Android foundation
+
+          OpenDroid's initial Android source foundation is derived from
+          [Freedive](https://github.com/LarryWg/Freedive), pinned at commit
+          `231a5fb9155ac2b49ae3afd0502310d77be811e8`.
+
+          Copyright (c) 2026 Larry Wang. Licensed under the MIT License.
+          The complete upstream license text is retained in `LICENSE-FREEDIVE`.
+          OpenDroid-specific changes include application identity, product-flavor
+          identifiers, and visible app naming. The `dev.freedive` Kotlin namespace
+          is retained for this initial import to avoid an unsafe package-wide rename.
+          EOF
+
+          git add src gradle gradlew build.gradle.kts settings.gradle.kts gradle.properties .gitignore LICENSE-FREEDIVE THIRD_PARTY_NOTICES.md
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import Freedive Android foundation into OpenDroid"
+          git push origin "HEAD:${PR_BRANCH}"
