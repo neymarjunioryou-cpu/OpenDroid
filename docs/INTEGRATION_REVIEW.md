@@ -1,14 +1,14 @@
 # Integration review
 
-This is a working review of the projects named during OpenDroid planning. It is deliberately conservative: a project is not treated as reusable code until its repository, licence, platform, build system, and dependencies have been checked.
+This is a working review of the projects named during OpenDroid planning. A project is not treated as reusable code until its repository, licence, platform, build system, dependencies, and operating requirements have been checked.
 
 ## Current findings
 
-| Project | What it appears to offer | Initial decision |
+| Project | What it offers | Initial decision |
 | --- | --- | --- |
-| [Joyride](https://github.com/fundotinc/joyride) | Android Skydive port with voice sessions and a floating pointer. MIT licence. | First source to audit for a dual-ABI Android base. Release notes describe both `armeabi-v7a` and `arm64-v8a` in one APK on Android 13+, but say a live session had not yet been tested on a 32-bit device. Build and test it before treating ARM32 as working. |
-| [Freedive](https://github.com/LarryWg/Freedive) | Native Android assistant with voice/text tasks, an overlay, Accessibility-based interaction, and screen understanding. Kotlin project; MIT licence. It documents Control and Assist for Android 12+, and Typed for Android 8+. | Strong second foundation candidate and feature reference. Compare its Android modules with Joyride before choosing one core; audit Gradle, native libraries, ABI filters, and permissions. Keep its MIT notice. |
-| [OpenUltron](https://github.com/codeWithNitish01/OpenUltron) | Android voice assistant and Pilot mode, alongside a desktop application. Apache-2.0 licence. | High-priority feature and UX reference. Current Android release material points to an ARM64 APK; do not assume ARM32 support. Review its NOTICE file and bundled third-party notices before reuse. |
+| [Freedive](https://github.com/LarryWg/Freedive) | Native Android assistant with voice/text tasks, overlay, Accessibility-based interaction, screen understanding, and multiple build variants. Kotlin project; MIT licence. Control and Assist target Android 12+, while Typed targets Android 8+. | Best current candidate for the main Android foundation because it is designed around model connections rather than requiring the Skydive service. Its Control variant includes WebRTC and ML Kit dependencies. The repository does not declare ABI filters in its main build configuration, so both ABIs still need a real build audit. |
+| [Joyride](https://github.com/fundotinc/joyride) | Android Skydive port with voice sessions, a floating pointer, widgets, and Quick Settings controls. MIT licence. Its current Gradle file explicitly includes `armeabi-v7a` and `arm64-v8a`, with Android 13 as the minimum. | Useful reference for dual-ABI packaging and overlay interaction, but not a suitable OpenDroid core: its README says it requires access to OpenAI Skydive through ChatGPT Pro. That conflicts with OpenDroid's goal of supporting multiple providers, including free/custom endpoints. |
+| [OpenUltron](https://github.com/codeWithNitish01/OpenUltron) | Android voice assistant and Pilot mode, alongside a desktop application. Apache-2.0 licence. | High-priority feature and UX reference for provider choices, task confirmation, and result checking. Current Android release material points to an ARM64 APK; do not assume ARM32 support. Review its NOTICE file and bundled third-party notices before reuse. |
 | [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) | Full-duplex computer-use research project with Android, desktop, and agent components. Apache-2.0 licence. | Research candidate for real-time interaction and architecture. Audit the Android module separately; repository presence alone does not prove a production-ready Android build. |
 | [Omalauncher](https://github.com/SimonSchubert/omalauncher) | Agent-oriented Android launcher with widgets and Linux integration. | Reference for launcher integration and agent workflows, not a drop-in automation module. Its current release notes specify an ARM64 phone. |
 | [Mobilerun Portal](https://github.com/droidrun/mobilerun-portal) | Android Accessibility service, overlay, local control APIs, screen streaming, and cloud connection. | Useful technical reference for the Android control layer. AGPL-3.0 obligations and its cloud-oriented design need review; do not copy it into a differently licensed app without resolving those obligations. |
@@ -22,7 +22,7 @@ These projects are present in a public index of open-source Skydive agents. The 
 
 - [ZeroDrag](https://github.com/GeekLuffy/ZeroDrag) — Rust desktop agent.
 - [Mikuda](https://github.com/ferdousmikdad/Mikuda) — Rust agent.
-- [OpenDive (Rust)](https://github.com/sourabhsinha396/opendive) — Rust agent.
+- [OpenDive (Rust)](https://github.com/sourabinha396/opendive) — Rust agent.
 - [OpenSkydive (Python)](https://github.com/wr-web/openskydive) — Python agent.
 - [Paraglide](https://github.com/priyanshusaini105/paraglide) — Rust agent.
 
@@ -65,17 +65,18 @@ Some names may be aliases, forks, renamed projects, or projects with no public s
 
 ## Next engineering steps
 
-1. Audit Joyride's Android source and native dependencies for both ABIs.
-2. Audit Freedive's Control, Assist, and Typed modules and compare their service, overlay, networking, and build architecture with Joyride.
-3. Inspect OpenUltron's Android module for features that can be independently implemented or safely adapted.
-4. Build a minimal Android shell and establish CI for both required ABIs before bringing in large native components.
-5. Choose one primary Android control implementation. Avoid maintaining several competing Accessibility services in the same app.
-6. Add features incrementally, with permission-flow tests and a physical-device test checklist.
+1. Audit Freedive's Control, Assist, and Typed modules and all native dependencies for both required ABIs.
+2. Identify which Control features can run on ARM32; make unsupported on-device inference or streaming features optional rather than blocking the app.
+3. Use Joyride as a reference for dual-ABI packaging and floating controls, not as the model-provider foundation.
+4. Inspect OpenUltron's Android module for features that can be independently implemented or safely adapted.
+5. Build a minimal Android shell and establish CI for both required ABIs before bringing in large native components.
+6. Choose one primary Android control implementation. Avoid maintaining several competing Accessibility services in the same app.
+7. Add features incrementally, with permission-flow tests and a physical-device test checklist.
 
 ## Sources checked
 
-- [Joyride releases](https://github.com/fundotinc/joyride/releases) and [MIT licence](https://github.com/fundotinc/joyride/blob/main/LICENSE)
 - [Freedive repository and licence](https://github.com/LarryWg/Freedive) and [Android build guide](https://github.com/LarryWg/Freedive/blob/main/docs/ANDROID.md)
+- [Joyride releases](https://github.com/fundotinc/joyride/releases), [Gradle build configuration](https://github.com/fundotinc/joyride/blob/main/app/build.gradle.kts), [README requirements](https://github.com/fundotinc/joyride/blob/main/README.md), and [MIT licence](https://github.com/fundotinc/joyride/blob/main/LICENSE)
 - [OpenUltron repository](https://github.com/codeWithNitish01/OpenUltron) and [Android guide](https://github.com/codeWithNitish01/OpenUltron/tree/main/android)
 - [MiniSkydive repository](https://github.com/MiG-NJU/MiniSkydive) and [Apache-2.0 licence](https://github.com/MiG-NJU/MiniSkydive/blob/main/LICENSE)
 - [Omalauncher repository](https://github.com/SimonSchubert/omalauncher)
