@@ -1,0 +1,5 @@
+<resources>
+    <color name="opendroid_icon_background">#0C101B</color>
+    <color name="opendroid_icon_accent">#77E4C4</color>
+    <color name="opendroid_icon_highlight">#F4F7FC</color>
+</resources>
